@@ -55,6 +55,37 @@
 | [DALL-E](https://openai.com/index/dall-e-3/) | توليد صور من الوصف النصي | ويب/API |
 | [Magnific](https://magnific.ai/) | تحسين وتكبير الصور بالذكاء الاصطناعي | ويب |
 | [Topaz Photo AI](https://www.topazlabs.com/topaz-photo-ai) | تحسين الدقة والحدة وتقليل التشويش | تطبيق سطح مكتب |
+| [Runway](https://runwayml.com/) | توليد وتحريك وتحرير الفيديو بالذكاء الاصطناعي | ويب |
+| [Kling AI](https://klingai.com/) | توليد وتحريك مقاطع فيديو ولقطات سينمائية | ويب/API |
+| [Pika](https://pika.art/) | توليد وتحريك فيديو من النص والصورة | ويب |
+| [Luma Dream Machine](https://lumalabs.ai/dream-machine) | توليد مقاطع فيديو واقعية وتحولات حركة | ويب/API |
+| [Sora](https://openai.com/sora/) | توليد وتحرير فيديوهات من النصوص والصور | ويب/API |
+| [Hailuo AI](https://hailuoai.com/) | توليد فيديو متحرك من النصوص والصور | ويب |
+| [ChatGPT](https://chatgpt.com/) | كتابة برومبتات وتنفيذ سيناريوهات وتوليد أفكار نصية وبصرية | ويب/API |
+
+## تصميم الجرافيك والملصقات والهوية البصرية
+
+| الأداة | الاستخدام | النوع |
+|---|---|---|
+| [Adobe Illustrator](https://www.adobe.com/products/illustrator.html) | رسم شعارات ورسومات متجهة احترافية | تطبيق سطح مكتب |
+| [VistaCreate](https://create.vista.com/) | تصميم ملصقات ومنشورات إعلانية جاهزة | ويب |
+| [Affinity Designer](https://affinity.serif.com/designer/) | تصميم شعارات ومطبوعات ورسومات متجهة | تطبيق سطح مكتب |
+| [Penpot](https://penpot.app/) | تصميم واجهات وتعاون مفتوح المصدر | مفتوح المصدر/ويب |
+| [Brandmark](https://brandmark.io/) | توليد شعارات وألوان وهوية مبدئية بالذكاء الاصطناعي | ويب |
+| [Looka](https://looka.com/) | توليد هوية بصرية وشعارات وأصول العلامة التجارية | ويب |
+
+## الجغرافيا والخرائط والمشاهد الجغرافية
+
+| الأداة | الاستخدام | النوع |
+|---|---|---|
+| [Google Maps](https://maps.google.com/) | خرائط ومواقع وملاحة ومشاهد مدنية | ويب/تطبيق/API |
+| [Google Earth](https://earth.google.com/) | استكشاف الكرة الأرضية وصور الأقمار وصور ثلاثية الأبعاد | ويب/تطبيق |
+| [OpenStreetMap](https://www.openstreetmap.org/) | بيانات خرائط مجانية قابلة للتحرير | مفتوح المصدر/API |
+| [Mapbox](https://www.mapbox.com/) | خرائط مخصصة وتحليلات وتطبيقات مكانية | ويب/API |
+| [QGIS](https://qgis.org/) | نظم معلومات جغرافية وتحليل بيانات خرائطية متقدمة | تطبيق سطح مكتب |
+| [ArcGIS](https://www.arcgis.com/) | تحليل خرائط ومشاهد جغرافية وبيانات مكانية مؤسسية | ويب/تطبيق |
+| [Overpass Turbo](https://overpass-turbo.eu/) | استعلام واستخراج بيانات OpenStreetMap | ويب |
+| [OpenTopoMap](https://opentopomap.org/) | خرائط طبوغرافية مفتوحة | ويب |
 
 ## محررات ومونتاج الفيديو
 
@@ -71,6 +102,23 @@
 | [Clipchamp](https://clipchamp.com/) | مونتاج وتسجيل ومشاركة عبر المتصفح | ويب/تطبيق |
 | [Descript](https://www.descript.com/) | مونتاج عن طريق النص وترجمة الصوت | ويب/تطبيق |
 | [Runway](https://runwayml.com/) | مؤثرات وتوليد وتحرير فيديو بالذكاء الاصطناعي | ويب |
+
+## كتابة السيناريو والحوار والقصة
+
+| الأداة | الاستخدام | النوع |
+|---|---|---|
+| [Final Draft](https://finaldraft.com/) | كتابة سيناريوهات احترافية وتقسيم مشاهد وحوارات | تطبيق سطح مكتب |
+| [Celtx](https://www.celtx.com/) | سيناريو وتخطيط إنتاج ومشاهد وشخصيات | ويب/تطبيق |
+| [WriterDuet](https://writerduet.com/) | كتابة سيناريو تعاونًا في الزمن الحقيقي | ويب/تطبيق |
+| [Trelby](https://www.trelby.org/) | محرر سيناريو مجاني ومفتوح المصدر | تطبيق سطح مكتب |
+| [Arc Studio](https://www.arcstudiopro.com/) | كتابة وتخطيط وتحليل السيناريوهات والحوارات | ويب |
+| [Scrivener](https://www.literatureandlatte.com/scrivener/) | تنظيم الرواية والسيناريو والبحث والشخصيات | تطبيق سطح مكتب |
+| [ChatGPT](https://chatgpt.com/) | توليد حوارات ومسودات سيناريو وشخصيات واقتراح مشاهد | ويب/API |
+| [Claude](https://claude.ai/) | تطوير قصة وحوار ونسخ سيناريو وتحرير سردي | ويب/API |
+| [Sudowrite](https://sudowrite.com/) | كتابة إبداعية وتوسيع المشاهد والحوار | ويب |
+| [NovelAI](https://novelai.net/) | توليد سرد روائي وحوار وأوصاف سينمائية | ويب |
+| [Jasper](https://www.jasper.ai/) | كتابة سيناريوهات إعلانية وحوارات ونصوص محتوى | ويب |
+| [Notion AI](https://www.notion.so/product/ai) | صياغة وتحرير وتنظيم الأفكار والسيناريو والحوار | ويب/تطبيق |
 
 ## تسجيل الشاشة والبث
 
