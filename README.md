@@ -199,3 +199,12 @@
 
 - [تحميل الفيديو](episode-01-softening-iron-with-fire.mp4)
 - [معاينة الملصق](episode-01-poster.jpg)
+
+## فيديو بناء الكرفات الخرسانية
+
+فيديو رسوم متحركة توضيحية صامت مدته 10 ثوانٍ، بدقة 1280×720، ويعرض مراحل تثبيت القوالب وصب الخرسانة وتسوية وتشطيب الكربة.
+
+- [تحميل فيديو MP4](curbs-construction-10s.mp4)
+- [تحميل نسخة WebM](curbs-construction-10s.webm)
+- [معاينة الصورة](curbs-construction-10s-preview.jpg)
+- [فتح المشهد القابل للتعديل](curbs-video.html)
