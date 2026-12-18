@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>بناء الكرفات الخرسانية</title>
+  <title>من الموقع إلى الرصيف — بناء الكربات</title>
   <style>
     * { box-sizing: border-box; }
     html, body {
@@ -11,379 +11,277 @@
       height: 720px;
       margin: 0;
       overflow: hidden;
-      background: #edf2f5;
-      font-family: "Noto Kufi Arabic", "Noto Sans Arabic", Arial, sans-serif;
+      background: #dce8e7;
+      font-family: "Noto Sans Arabic", "Noto Kufi Arabic", Arial, sans-serif;
     }
-    .scene {
-      position: relative;
-      width: 1280px;
-      height: 720px;
-      background: linear-gradient(180deg, #bcd8ee 0 46%, #bfc6c4 46% 100%);
-      overflow: hidden;
-    }
-    .sun {
-      position: absolute;
-      width: 90px;
-      height: 90px;
-      right: 110px;
-      top: 60px;
-      border-radius: 50%;
-      background: #fff5b5;
-      box-shadow: 0 0 55px rgba(255, 245, 181, .75);
-    }
-    .skyline {
-      position: absolute;
-      left: 0;
-      right: 0;
-      top: 330px;
-      height: 0;
-      border-bottom: 3px solid rgba(75, 90, 93, .25);
-    }
-    .road {
-      position: absolute;
-      left: 0;
-      right: 0;
-      bottom: 0;
-      height: 390px;
-      background: #4c5357;
-    }
-    .road::before {
-      content: "";
-      position: absolute;
-      left: 0;
-      right: 0;
-      top: 78px;
-      height: 10px;
-      background: repeating-linear-gradient(90deg, #e7d9a8 0 90px, transparent 90px 150px);
-      opacity: .85;
-    }
-    .ground-line {
-      position: absolute;
-      left: 0;
-      right: 0;
-      bottom: 150px;
-      height: 4px;
-      background: #7a8382;
-    }
-    .formwork {
-      position: absolute;
-      left: 430px;
-      bottom: 150px;
-      width: 650px;
-      height: 112px;
-      border: 12px solid #a66e3f;
-      border-bottom: 0;
-      border-radius: 12px 12px 0 0;
-      opacity: 0;
-      transform: scaleX(.15);
-      transform-origin: left;
-      animation: formwork 10s linear forwards;
-    }
-    .formwork::after {
-      content: "";
-      position: absolute;
-      left: 18px;
-      right: 18px;
-      bottom: 0;
-      height: 10px;
-      background: repeating-linear-gradient(90deg, #6d482e 0 20px, #c28a5a 20px 42px);
-    }
-    .concrete {
-      position: absolute;
-      left: 442px;
-      bottom: 150px;
-      width: 626px;
-      height: 0;
-      background: #d3d0c5;
-      border: 5px solid #aaa897;
-      border-bottom: 0;
-      border-radius: 30px 30px 0 0;
-      transform-origin: bottom;
-      animation: pour 10s linear forwards;
-    }
-    .finished-curb {
-      position: absolute;
-      left: 442px;
-      bottom: 150px;
-      width: 626px;
-      height: 112px;
-      background: linear-gradient(135deg, #e5e1d4 0 35%, #bbb9ae 35% 38%, #d1cfc4 38%);
-      clip-path: polygon(0 45%, 78% 45%, 78% 100%, 100% 100%, 100% 45%, 100% 18%, 78% 18%, 78% 0, 0 0);
-      opacity: 0;
-      animation: reveal 10s linear forwards;
-    }
-    .wheelbarrow {
-      position: absolute;
-      left: 220px;
-      bottom: 118px;
-      width: 290px;
-      height: 130px;
-      opacity: 0;
-      animation: wheelbarrow 10s linear forwards;
-    }
-    .tray {
-      position: absolute;
-      left: 22px;
-      top: 12px;
-      width: 220px;
-      height: 70px;
-      background: #7f969e;
-      clip-path: polygon(0 12%, 88% 0, 100% 100%, 18% 100%);
-      border-radius: 8px;
-    }
-    .concrete-load {
-      position: absolute;
-      left: 50px;
-      top: 16px;
-      width: 170px;
-      height: 44px;
-      background: #d3d0c5;
-      clip-path: ellipse(50% 55% at 50% 55%);
-    }
-    .leg {
-      position: absolute;
-      left: 205px;
-      top: 82px;
-      width: 65px;
-      height: 7px;
-      background: #26343a;
-      transform: rotate(22deg);
-      transform-origin: left;
-    }
-    .handle {
-      position: absolute;
-      left: 28px;
-      top: 75px;
-      width: 230px;
-      height: 8px;
-      background: #26343a;
-      transform: rotate(-8deg);
-      transform-origin: right;
-    }
-    .wheel {
-      position: absolute;
-      left: 82px;
-      bottom: 0;
-      width: 52px;
-      height: 52px;
-      border: 8px solid #26343a;
-      border-radius: 50%;
-      background: #69777c;
-    }
-    .pour-stream {
-      position: absolute;
-      left: 470px;
-      bottom: 248px;
-      width: 12px;
-      height: 0;
-      background: #c7c3b4;
-      border-radius: 8px;
-      transform: rotate(-8deg);
-      transform-origin: bottom;
-      opacity: 0;
-      animation: stream 10s linear forwards;
-    }
-    .worker {
-      position: absolute;
-      left: 290px;
-      bottom: 152px;
-      width: 120px;
-      height: 190px;
-      opacity: 0;
-      animation: worker 10s linear forwards;
-    }
-    .worker-head {
-      position: absolute;
-      left: 42px;
-      top: 0;
-      width: 58px;
-      height: 58px;
-      border-radius: 50%;
-      background: #c99366;
-    }
-    .helmet {
-      position: absolute;
-      left: 34px;
-      top: -10px;
-      width: 74px;
-      height: 36px;
-      border-radius: 40px 40px 8px 8px;
-      background: #efb62c;
-    }
-    .worker-body {
-      position: absolute;
-      left: 30px;
-      top: 50px;
-      width: 82px;
-      height: 105px;
-      background: #d65b32;
-      clip-path: polygon(18% 0, 82% 0, 100% 100%, 0 100%);
-    }
-    .worker-legs {
-      position: absolute;
-      left: 34px;
-      bottom: 0;
-      width: 74px;
-      height: 50px;
-      background: repeating-linear-gradient(90deg, #344650 0 28px, #e0ddd0 28px 38px);
-    }
-    .trowel {
-      position: absolute;
-      left: 8px;
-      top: 94px;
-      width: 95px;
-      height: 10px;
-      background: #9a9a91;
-      transform: rotate(-25deg);
-      transform-origin: right;
-      animation: trowel 10s linear infinite;
-    }
-    .title {
-      position: absolute;
-      right: 70px;
-      top: 44px;
-      width: 650px;
-      color: #183343;
-      text-align: right;
-      z-index: 20;
-      opacity: 0;
-      animation: titleIn 10s linear forwards;
-    }
-    .title h1 {
-      margin: 0;
-      font-size: 58px;
-      line-height: 1.12;
-      text-shadow: 0 3px 0 rgba(255,255,255,.5);
-    }
-    .title p {
-      margin: 12px 0 0;
-      font-size: 24px;
-      font-weight: 700;
-      color: #33566a;
-    }
-    .step-label {
-      position: absolute;
-      left: 70px;
-      top: 62px;
-      min-width: 360px;
-      padding: 14px 24px;
-      border-radius: 12px;
-      background: rgba(24, 51, 67, .92);
-      color: white;
-      font-size: 26px;
-      font-weight: 800;
-      text-align: center;
-      opacity: 0;
-      z-index: 30;
-    }
-    .step-label.one { animation: labelOne 10s linear forwards; }
-    .step-label.two { animation: labelTwo 10s linear forwards; }
-    .step-label.three { animation: labelThree 10s linear forwards; }
-    .watermark {
-      position: absolute;
-      right: 44px;
-      bottom: 28px;
-      color: rgba(255,255,255,.78);
-      font-size: 20px;
-      font-weight: 700;
-      z-index: 40;
-    }
-    @keyframes formwork {
-      0%, 13% { opacity: 0; transform: scaleX(.15); }
-      22%, 42% { opacity: 1; transform: scaleX(1); }
-      76%, 100% { opacity: 1; transform: scaleX(1); }
-    }
-    @keyframes pour {
-      0%, 38% { height: 0; opacity: 0; }
-      42% { height: 15px; opacity: 1; }
-      58% { height: 112px; opacity: 1; }
-      68%, 100% { height: 112px; opacity: 1; }
-    }
-    @keyframes reveal {
-      0%, 66% { opacity: 0; }
-      72%, 100% { opacity: 1; }
-    }
-    @keyframes wheelbarrow {
-      0%, 12% { opacity: 0; transform: translateX(-260px); }
-      22%, 52% { opacity: 1; transform: translateX(0); }
-      58%, 100% { opacity: 1; transform: translateX(20px); }
-    }
-    @keyframes stream {
-      0%, 38% { opacity: 0; height: 0; }
-      43%, 55% { opacity: 1; height: 160px; }
-      58%, 100% { opacity: 0; height: 160px; }
-    }
-    @keyframes worker {
-      0%, 18% { opacity: 0; transform: translateX(-60px); }
-      28%, 100% { opacity: 1; transform: translateX(0); }
-    }
-    @keyframes trowel {
-      0%, 55% { transform: rotate(-25deg); }
-      62% { transform: rotate(-5deg); }
-      69% { transform: rotate(-25deg); }
-      76% { transform: rotate(-5deg); }
-      84%, 100% { transform: rotate(-25deg); }
-    }
-    @keyframes titleIn {
-      0%, 5% { opacity: 0; transform: translateY(-12px); }
-      12%, 88% { opacity: 1; transform: translateY(0); }
-      100% { opacity: 1; }
-    }
-    @keyframes labelOne {
-      0%, 10% { opacity: 0; }
-      14%, 30% { opacity: 1; }
-      34%, 100% { opacity: 0; }
-    }
-    @keyframes labelTwo {
-      0%, 34% { opacity: 0; }
-      38%, 56% { opacity: 1; }
-      60%, 100% { opacity: 0; }
-    }
-    @keyframes labelThree {
-      0%, 64% { opacity: 0; }
-      68%, 94% { opacity: 1; }
-      100% { opacity: 1; }
-    }
+    svg { display: block; width: 1280px; height: 720px; }
+    .title, .step, .tag, .number, .end-mark { font-family: "Noto Sans Arabic", Arial, sans-serif; }
+    .title { opacity: 0; animation: title-in 10s ease-out forwards; }
+    .sub-title { opacity: 0; animation: title-in 10s ease-out .12s forwards; }
+    .stage1 { animation: stage1 10s linear forwards; }
+    .stage2 { animation: stage2 10s linear forwards; }
+    .stage3 { animation: stage3 10s linear forwards; }
+    .stage4 { animation: stage4 10s linear forwards; }
+    .stake-left, .stake-right { transform-box: fill-box; transform-origin: bottom; animation: stake-in 10s ease-out forwards; }
+    .string { stroke-dasharray: 500; stroke-dashoffset: 500; animation: string-in 10s ease-out forwards; }
+    .form-left, .form-right { transform-box: fill-box; transform-origin: bottom; animation: boards-in 10s ease-out forwards; }
+    .wheelbarrow { transform-box: fill-box; transform-origin: 12% 90%; animation: cart-in 10s ease-in-out forwards; }
+    .mixer { animation: mixer-in 10s ease-out forwards; }
+    .pour { opacity: 0; animation: pour 10s ease-in-out forwards; }
+    .fill { transform-box: fill-box; transform-origin: bottom; animation: fill 10s ease-in-out forwards; }
+    .worker { transform-box: fill-box; transform-origin: 50% 100%; animation: worker-in 10s ease-out forwards; }
+    .arm { transform-box: view-box; transform-origin: 400px 408px; animation: arm-work 10s ease-in-out infinite; }
+    .screed { transform-box: view-box; transform-origin: 622px 461px; animation: screed 10s ease-in-out forwards; }
+    .finished { opacity: 0; animation: finish 10s ease-out forwards; }
+    .forms-out { animation: forms-out 10s ease-in-out forwards; }
+    .spark { opacity: 0; animation: sparkle 10s ease-out infinite; }
+    .progress { transform-origin: right; animation: progress 10s linear forwards; }
+    .step-text { opacity: 0; }
+    .step-text.one { animation: text-one 10s linear forwards; }
+    .step-text.two { animation: text-two 10s linear forwards; }
+    .step-text.three { animation: text-three 10s linear forwards; }
+    .step-text.four { animation: text-four 10s linear forwards; }
+    .tag { opacity: 0; animation: title-in 10s ease-out .3s forwards; }
+    .end-mark { opacity: 0; animation: end-mark 10s ease-out forwards; }
+    @keyframes title-in { 0%, 4% { opacity: 0; transform: translateY(10px); } 13%, 89% { opacity: 1; transform: translateY(0); } 100% { opacity: 1; } }
+    @keyframes stake-in { 0%, 9% { opacity: 0; transform: scaleY(.1); } 14%, 100% { opacity: 1; transform: scaleY(1); } }
+    @keyframes string-in { 0%, 10% { stroke-dashoffset: 500; } 18%, 100% { stroke-dashoffset: 0; } }
+    @keyframes boards-in { 0%, 21% { opacity: 0; transform: translateY(30px) scaleY(.7); } 28%, 78% { opacity: 1; transform: translateY(0) scaleY(1); } 86%, 100% { opacity: 0; transform: translateY(-12px) scaleY(.9); } }
+    @keyframes cart-in { 0%, 30% { opacity: 0; transform: translateX(-120px) rotate(0); } 37%, 44% { opacity: 1; transform: translateX(0) rotate(0); } 49%, 57% { opacity: 1; transform: translateX(35px) rotate(-17deg); } 63%, 100% { opacity: 0; transform: translateX(150px) rotate(-17deg); } }
+    @keyframes mixer-in { 0%, 31% { opacity: 0; transform: translateX(70px); } 38%, 58% { opacity: 1; transform: translateX(0); } 68%, 100% { opacity: 0; transform: translateX(90px); } }
+    @keyframes pour { 0%, 42% { opacity: 0; } 47%, 57% { opacity: 1; } 62%, 100% { opacity: 0; } }
+    @keyframes fill { 0%, 43% { transform: scaleY(0); } 54%, 65% { transform: scaleY(1); } 72%, 100% { transform: scaleY(1); } }
+    @keyframes worker-in { 0%, 15% { opacity: 0; transform: translateX(-24px); } 23%, 100% { opacity: 1; transform: translateX(0); } }
+    @keyframes arm-work { 0%, 61% { transform: rotate(0); } 66% { transform: rotate(-15deg); } 70% { transform: rotate(8deg); } 75% { transform: rotate(-16deg); } 79% { transform: rotate(7deg); } 84%, 100% { transform: rotate(0); } }
+    @keyframes screed { 0%, 63% { opacity: 0; transform: translateX(0); } 68% { opacity: 1; } 79% { opacity: 1; transform: translateX(340px); } 84%, 100% { opacity: 0; transform: translateX(360px); } }
+    @keyframes finish { 0%, 74% { opacity: 0; } 82%, 100% { opacity: 1; } }
+    @keyframes forms-out { 0%, 77% { opacity: 1; } 85%, 100% { opacity: 0; } }
+    @keyframes sparkle { 0%, 82% { opacity: 0; transform: scale(.2); } 88%, 94% { opacity: 1; transform: scale(1); } 100% { opacity: 0; transform: scale(.4); } }
+    @keyframes progress { 0% { transform: scaleX(0); } 100% { transform: scaleX(1); } }
+    @keyframes text-one { 0%, 5% { opacity: 0; } 8%, 23% { opacity: 1; } 26%, 100% { opacity: 0; } }
+    @keyframes text-two { 0%, 25% { opacity: 0; } 29%, 44% { opacity: 1; } 47%, 100% { opacity: 0; } }
+    @keyframes text-three { 0%, 46% { opacity: 0; } 50%, 67% { opacity: 1; } 70%, 100% { opacity: 0; } }
+    @keyframes text-four { 0%, 70% { opacity: 0; } 74%, 96% { opacity: 1; } 100% { opacity: 1; } }
+    @keyframes end-mark { 0%, 82% { opacity: 0; transform: translateY(10px); } 90%, 100% { opacity: 1; transform: translateY(0); } }
   </style>
 </head>
 <body>
-  <main class="scene">
-    <div class="sun"></div>
-    <div class="skyline"></div>
-    <div class="road"></div>
-    <div class="ground-line"></div>
+<svg viewBox="0 0 1280 720" xmlns="http://www.w3.org/2000/svg" aria-label="فيديو توضيحي لمراحل بناء الكربات الخرسانية">
+  <defs>
+    <linearGradient id="sky" x2="0" y2="1">
+      <stop stop-color="#b9d5e0"/>
+      <stop offset="1" stop-color="#edf0e7"/>
+    </linearGradient>
+    <linearGradient id="road" x2="0" y2="1">
+      <stop stop-color="#515d61"/>
+      <stop offset="1" stop-color="#303d42"/>
+    </linearGradient>
+    <linearGradient id="cement" x2="0" y2="1">
+      <stop stop-color="#f0eee3"/>
+      <stop offset="1" stop-color="#c5c6bd"/>
+    </linearGradient>
+    <linearGradient id="vest" x2="1">
+      <stop stop-color="#ef8e3f"/>
+      <stop offset=".5" stop-color="#f7ad54"/>
+      <stop offset="1" stop-color="#df7935"/>
+    </linearGradient>
+    <pattern id="aggregate" width="34" height="26" patternUnits="userSpaceOnUse">
+      <circle cx="6" cy="8" r="2" fill="#aaa99f" opacity=".36"/>
+      <circle cx="24" cy="19" r="2.5" fill="#999b94" opacity=".3"/>
+      <circle cx="31" cy="4" r="1.5" fill="#fff" opacity=".45"/>
+    </pattern>
+    <pattern id="tiles" width="82" height="48" patternUnits="userSpaceOnUse">
+      <path d="M0 0H82M0 0V48" fill="none" stroke="#9eaaa2" stroke-width="2" opacity=".36"/>
+    </pattern>
+    <filter id="shadow" x="-30%" y="-30%" width="160%" height="180%">
+      <feGaussianBlur in="SourceAlpha" stdDeviation="9"/>
+      <feOffset dy="9"/>
+      <feComponentTransfer><feFuncA type="linear" slope=".24"/></feComponentTransfer>
+      <feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <filter id="soft-shadow" x="-30%" y="-30%" width="160%" height="180%">
+      <feGaussianBlur stdDeviation="5"/>
+    </filter>
+    <clipPath id="curb-clip">
+      <path d="M385 458H1058V593H385Z"/>
+    </clipPath>
+  </defs>
 
-    <div class="title">
-      <h1>بناء الكرفات الخرسانية</h1>
-      <p>قوالب • صب • تسوية • تشطيب</p>
-    </div>
+  <!-- Quiet morning streetscape -->
+  <rect width="1280" height="720" fill="url(#sky)"/>
+  <circle cx="1075" cy="133" r="52" fill="#f3d996" opacity=".84"/>
+  <circle cx="1075" cy="133" r="76" fill="#f3d996" opacity=".17"/>
+  <g fill="#fff" opacity=".46">
+    <path d="M171 153c7-23 42-27 56-8 12-20 45-14 48 10h-104Z"/>
+    <path d="M848 215c6-18 33-22 44-6 10-16 36-11 38 8h-82Z"/>
+  </g>
+  <g opacity=".6">
+    <path d="M0 367V268h94v99M108 367V234h86v133M208 367V287h82v80M1018 367V276h72v91M1103 367V224h88v143M1200 367V269h80v98" fill="#afc1ba"/>
+    <path d="M20 294h12v18H20m29-18h12v18H49m-29 25h12v18H20m29-18h12v18H49M126 258h13v20h-13m34-20h13v20h-13m-34 34h13v20h-13m34-20h13v20h-13m860-19h12v18h-12m29-18h12v18h-12m-29 31h12v18h-12m29-18h12v18h-12m88-129h14v22h-14m35-22h14v22h-14m-35 39h14v22h-14m35-22h14v22h-14" fill="#e2ece4"/>
+  </g>
+  <path d="M0 366H1280V433H0Z" fill="#91a69d"/>
+  <path d="M0 366H1280" stroke="#e8ece1" stroke-width="5" opacity=".6"/>
+  <g fill="#738f7b">
+    <circle cx="90" cy="340" r="27"/><circle cx="117" cy="327" r="32"/><circle cx="150" cy="344" r="25"/>
+    <circle cx="1132" cy="340" r="27"/><circle cx="1160" cy="326" r="32"/><circle cx="1193" cy="344" r="25"/>
+  </g>
+  <g fill="#557163">
+    <path d="M117 353v58h-6v-58Z"/><path d="M1159 350v61h-6v-61Z"/>
+  </g>
 
-    <div class="step-label one">1 — تثبيت القوالب</div>
-    <div class="step-label two">2 — صب الخرسانة</div>
-    <div class="step-label three">3 — التسوية والتشطيب</div>
+  <!-- Sidewalk and road -->
+  <path d="M0 414H1280V493H0Z" fill="#d0d1bf"/>
+  <path d="M0 414H1280V493H0Z" fill="url(#tiles)"/>
+  <path d="M0 493H1280V720H0Z" fill="url(#road)"/>
+  <path d="M0 493H1280" stroke="#667579" stroke-width="4"/>
+  <path d="M0 652H1280" stroke="#f0da9a" stroke-width="8" stroke-dasharray="86 58" opacity=".8"/>
+  <path d="M0 516H1280" stroke="#fff" stroke-width="2" opacity=".08"/>
+  <ellipse cx="751" cy="597" rx="395" ry="25" fill="#18262b" opacity=".26" filter="url(#soft-shadow)"/>
 
-    <div class="formwork"></div>
-    <div class="concrete"></div>
-    <div class="finished-curb"></div>
-    <div class="pour-stream"></div>
+  <!-- Site string and level stakes -->
+  <g class="stake-left">
+    <path d="M376 380v112" stroke="#8e603d" stroke-width="9"/>
+    <path d="M366 385l10-17 10 17" fill="#bb8151"/>
+    <path d="M367 422h18" stroke="#f0ce84" stroke-width="4"/>
+  </g>
+  <g class="stake-right">
+    <path d="M1065 380v112" stroke="#8e603d" stroke-width="9"/>
+    <path d="M1055 385l10-17 10 17" fill="#bb8151"/>
+    <path d="M1056 422h18" stroke="#f0ce84" stroke-width="4"/>
+  </g>
+  <path class="string" d="M376 380H1065" fill="none" stroke="#d8794a" stroke-width="3" stroke-dasharray="9 7"/>
+  <g class="tag">
+    <rect x="418" y="338" width="177" height="34" rx="17" fill="#274550"/>
+    <text x="506" y="361" text-anchor="middle" fill="#fff" font-size="16" font-weight="700">تحديد المنسوب</text>
+  </g>
 
-    <div class="worker">
-      <div class="worker-head"></div>
-      <div class="helmet"></div>
-      <div class="worker-body"></div>
-      <div class="worker-legs"></div>
-      <div class="trowel"></div>
-    </div>
+  <!-- Construction forms, timber grain and metal braces -->
+  <g class="forms-out" filter="url(#shadow)">
+    <g class="form-left">
+      <path d="M385 458H1058V478H385Z" fill="#9a633c"/>
+      <path d="M385 458H1058V464H385Z" fill="#c2895a"/>
+      <path d="M385 470H1058V482H385Z" fill="#805437"/>
+      <path d="M385 478H1058V497H385Z" fill="#a96f43"/>
+      <path d="M405 461v34M502 461v34M599 461v34M696 461v34M793 461v34M890 461v34M987 461v34M1045 461v34" stroke="#dda36d" stroke-width="3" opacity=".8"/>
+      <path d="M394 488l35 18M529 488l35 18M664 488l35 18M799 488l35 18M934 488l35 18" stroke="#5d4837" stroke-width="8"/>
+      <path d="M405 496v19M540 496v19M675 496v19M810 496v19M945 496v19" stroke="#39494c" stroke-width="5"/>
+    </g>
+  </g>
 
-    <div class="wheelbarrow">
-      <div class="tray"></div>
-      <div class="concrete-load"></div>
-      <div class="leg"></div>
-      <div class="handle"></div>
-      <div class="wheel"></div>
-    </div>
+  <!-- Concrete bed, poured then struck level -->
+  <g clip-path="url(#curb-clip)">
+    <rect class="fill" x="385" y="458" width="673" height="135" fill="url(#cement)"/>
+    <rect class="fill" x="385" y="458" width="673" height="135" fill="url(#aggregate)" opacity=".75"/>
+  </g>
+  <path class="pour" d="M973 366c-2 23-26 34-28 55-2 15 13 22 17 36 4 14-1 25-2 36" fill="none" stroke="#d8d5ca" stroke-width="20" stroke-linecap="round"/>
+  <path class="pour" d="M973 366c-2 23-26 34-28 55-2 15 13 22 17 36 4 14-1 25-2 36" fill="none" stroke="#f1eee1" stroke-width="8" stroke-linecap="round"/>
+  <g class="finished" filter="url(#shadow)">
+    <path d="M385 458H1058V593H385Z" fill="url(#cement)"/>
+    <path d="M385 458H1058V593H385Z" fill="url(#aggregate)" opacity=".75"/>
+    <path d="M385 458H1058V476H385Z" fill="#f7f4e9" opacity=".8"/>
+    <path d="M385 458V593" stroke="#b9bab1" stroke-width="4"/>
+    <path d="M1058 458V593" stroke="#b9bab1" stroke-width="4"/>
+    <path d="M399 492H1042" stroke="#fff" stroke-width="3" opacity=".25"/>
+    <path d="M399 581H1042" stroke="#9b9d95" stroke-width="3" opacity=".32"/>
+    <path d="M1058 458l-18 18v117" fill="none" stroke="#a8aaa1" stroke-width="5"/>
+  </g>
 
-    <div class="watermark">مشهد توضيحي مدته 10 ثوانٍ</div>
-  </main>
+  <!-- Surveyor/concrete worker -->
+  <g class="worker">
+    <ellipse cx="294" cy="584" rx="75" ry="12" fill="#18262b" opacity=".22" filter="url(#soft-shadow)"/>
+    <!-- boots and legs -->
+    <path d="M269 515l-4 55 20 9 10-57M317 515l13 53 20 2-6-62" fill="#33454b"/>
+    <path d="M264 570l28 3-2 14h-37q0-10 11-17M329 565l25 1 11 15-37 1Z" fill="#26353b"/>
+    <path d="M266 576h22M333 574h25" stroke="#d9d7ca" stroke-width="4"/>
+    <!-- torso and reflective work vest -->
+    <path d="M270 407q24-18 52 0l17 112q-38 17-82 0Z" fill="#314e5b"/>
+    <path d="M278 412l18 5 5 93-17 5-9-67Z" fill="url(#vest)"/>
+    <path d="M315 414l-17 3-1 96 17 2 11-68Z" fill="url(#vest)"/>
+    <path d="M278 463l45-1M282 482l39-1" stroke="#f3e7c2" stroke-width="8"/>
+    <!-- face, neck and safety helmet -->
+    <path d="M285 394v24q12 11 24 0v-24" fill="#b97e5b"/>
+    <ellipse cx="298" cy="383" rx="28" ry="34" fill="#d8a17b"/>
+    <path d="M270 379q2-36 32-37 28 2 29 34l-13-9-18 5-17-4Z" fill="#e5a936"/>
+    <path d="M267 376q27-9 67-1v9q-35-6-67 1Z" fill="#f4c252"/>
+    <path d="M289 389h4M307 389h4" stroke="#38474b" stroke-width="3" stroke-linecap="round"/>
+    <path d="M296 399q6 4 12 0" fill="none" stroke="#8b5747" stroke-width="2"/>
+    <!-- bent working arm and trowel -->
+    <g class="arm">
+      <path d="M326 426q28 4 38 30l-14 17q-18-8-35-26" fill="none" stroke="#d59a74" stroke-width="18" stroke-linecap="round"/>
+      <path d="M347 465l34-13" stroke="#35474e" stroke-width="7" stroke-linecap="round"/>
+      <path d="M378 449l35-13 9 8-34 17Z" fill="#b9c3c0" stroke="#66777a" stroke-width="2"/>
+    </g>
+  </g>
+
+  <!-- Wheelbarrow with load, tip and exit -->
+  <g class="wheelbarrow">
+    <ellipse cx="167" cy="561" rx="73" ry="10" fill="#17252a" opacity=".24" filter="url(#soft-shadow)"/>
+    <path d="M109 486l130 16-23 49q-50 13-90-4Z" fill="#536a73" stroke="#344a51" stroke-width="4"/>
+    <path d="M121 488q52-13 104 8l-9 16-87-7Z" fill="#d7d4ca"/>
+    <circle cx="116" cy="555" r="22" fill="#263940"/>
+    <circle cx="116" cy="555" r="12" fill="#8a999b"/>
+    <path d="M210 543l68 19M210 547l60 27M128 538l-6-33" stroke="#34474d" stroke-width="6" stroke-linecap="round"/>
+    <path d="M105 506l-42-10M105 513l-43-4" stroke="#34474d" stroke-width="5" stroke-linecap="round"/>
+  </g>
+
+  <!-- Small mixer at the back of the site -->
+  <g class="mixer">
+    <ellipse cx="1104" cy="481" rx="68" ry="11" fill="#17252a" opacity=".18"/>
+    <path d="M1057 426h101l-12 44h-80Z" fill="#e5a83b" stroke="#75593b" stroke-width="4"/>
+    <path d="M1068 431h76l-11 30h-55Z" fill="#f4c563"/>
+    <path d="M1072 438q36 24 69-2" fill="none" stroke="#b27430" stroke-width="4"/>
+    <circle cx="1077" cy="480" r="13" fill="#34474d"/><circle cx="1141" cy="480" r="13" fill="#34474d"/>
+    <path d="M1103 427v-15h20v15" fill="#647b7a"/>
+    <path d="M1088 469l-18 13M1132 469l16 13" stroke="#515c5b" stroke-width="4"/>
+  </g>
+
+  <!-- Screed board passes over the fresh surface -->
+  <g class="screed">
+    <path d="M533 444l18 0v64l-18 0Z" fill="#c78b57" stroke="#704e37" stroke-width="3"/>
+    <path d="M526 444h30" stroke="#edc58b" stroke-width="6" stroke-linecap="round"/>
+  </g>
+
+  <!-- Editorial title card and phase descriptions -->
+  <g>
+    <path d="M0 0H1280V96H0Z" fill="#173741" opacity=".96"/>
+    <path d="M0 95H1280" stroke="#d9a64a" stroke-width="4"/>
+    <g class="title">
+      <text x="1195" y="51" text-anchor="start" direction="rtl" fill="#fff" font-size="31" font-weight="800" class="title">من الموقع إلى الرصيف</text>
+    </g>
+    <g class="sub-title">
+      <text x="1193" y="77" text-anchor="start" direction="rtl" fill="#bed0cb" font-size="16" font-weight="600">مراحل تنفيذ الكربات الخرسانية</text>
+    </g>
+    <g class="tag">
+      <rect x="66" y="27" width="102" height="42" rx="21" fill="#e7ad48"/>
+      <text x="117" y="55" text-anchor="middle" fill="#193741" font-size="16" font-weight="800">دليل سريع</text>
+    </g>
+  </g>
+
+  <!-- Step counter -->
+  <g transform="translate(872 121)">
+    <rect width="338" height="76" rx="15" fill="#173741" opacity=".95"/>
+    <circle cx="296" cy="38" r="20" fill="#e7ad48"/>
+    <text class="step-text one" x="296" y="45" text-anchor="middle" fill="#173741" font-size="20" font-weight="900">١</text>
+    <text class="step-text two" x="296" y="45" text-anchor="middle" fill="#173741" font-size="20" font-weight="900">٢</text>
+    <text class="step-text three" x="296" y="45" text-anchor="middle" fill="#173741" font-size="20" font-weight="900">٣</text>
+    <text class="step-text four" x="296" y="45" text-anchor="middle" fill="#173741" font-size="20" font-weight="900">٤</text>
+    <text class="step-text one" x="267" y="45" text-anchor="start" direction="rtl" fill="#fff" font-size="20" font-weight="700">تحديد المسار والمنسوب</text>
+    <text class="step-text two" x="267" y="45" text-anchor="start" direction="rtl" fill="#fff" font-size="20" font-weight="700">تركيب القوالب</text>
+    <text class="step-text three" x="267" y="45" text-anchor="start" direction="rtl" fill="#fff" font-size="20" font-weight="700">الصب والتسوية</text>
+    <text class="step-text four" x="267" y="45" text-anchor="start" direction="rtl" fill="#fff" font-size="20" font-weight="700">التشطيب والمعالجة</text>
+  </g>
+
+  <!-- Bottom timeline -->
+  <path d="M72 681H1208" stroke="#93a2a0" stroke-width="4" stroke-linecap="round"/>
+  <path class="progress" d="M72 681H1208" stroke="#e7ad48" stroke-width="5" stroke-linecap="round"/>
+  <g fill="#e7ad48" stroke="#fff" stroke-width="3">
+    <circle cx="72" cy="681" r="8"/><circle cx="356" cy="681" r="8"/><circle cx="640" cy="681" r="8"/><circle cx="924" cy="681" r="8"/><circle cx="1208" cy="681" r="8"/>
+  </g>
+  <g class="end-mark">
+    <rect x="873" y="218" width="337" height="42" rx="21" fill="#f3d996"/>
+    <path d="M1181 239l9 9 17-20" fill="none" stroke="#325f51" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="1168" y="246" text-anchor="start" direction="rtl" fill="#24483f" font-size="18" font-weight="800" class="end-mark">رصيف جاهز — تنفيذ متقن</text>
+  </g>
+</svg>
 </body>
 </html>
